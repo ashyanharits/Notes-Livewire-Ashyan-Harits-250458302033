@@ -1,0 +1,25 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Notes;
+use App\Models\User;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+         User::factory(10)->create();
+
+        Notes::create( [
+            'title' => 'Test User',
+            'desc' => 'test@example.com',
+            'user_id' => 1,
+        ]);
+    }
+}
